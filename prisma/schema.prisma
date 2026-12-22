@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectCategory {
+  VIDEO
+  PHOTO
+  RETOUCH
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+model Project {
+  id          String          @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  category    ProjectCategory
+  mediaType   MediaType       @default(VIDEO)
+  description String
+  mediaUrl    String
+  posterUrl   String?
+  featured    Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+
+  @@index([createdAt(sort: Desc), id])
+  @@index([category, createdAt(sort: Desc)])
+}
+
+model ContactMessage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  details   String
+  createdAt DateTime @default(now())
+}
